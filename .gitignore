@@ -11,6 +11,9 @@ dist/
 # Secrets and local settings
 .env
 
+# Spreadsheets are local files, never part of the repository
+*.xlsx
+
 # Raw FEVEROUS downloads: fetched by scripts, too large for GitHub (see docs/DATA.md)
 data/feverous/
 
