@@ -13,9 +13,9 @@ The [README](../README.md) has the short version: `make setup`, then a query.
   does not say so), then in Ubuntu
   `sudo apt install make docker.io docker-compose-v2 python3-venv` and `sudo usermod -aG docker $USER`.
   Then open a new Ubuntu terminal: the `docker` group applies only to sessions started after it.
-  Clone inside Ubuntu's own file system (`~`), not under `/mnt/c`: with every package in pip's
-  cache, `make setup` took 4 min 49 s there against 25 min 10 s under `/mnt/c`, and loading the
-  model 3 s against 56 s.
+  Clone inside Ubuntu's own file system (`~`), not on the Windows drive C: as Ubuntu sees it: with
+  every package in pip's cache, `make setup` took 4 min 49 s in `~` against 25 min 10 s on C:, and
+  loading the model 3 s against 56 s.
 - Disk: the Python environment is 1.5 GB with `make setup`'s CPU build, 1.4 GB with the pinned
   CPU-only packages and 5.8 GB with the GPU build (`du -sh`, measured on the author's laptop). The
   embedding model is another 134 MB in `~/.cache/huggingface`.

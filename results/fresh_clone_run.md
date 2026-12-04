@@ -151,7 +151,7 @@ was run from fresh clones on Windows (below).
 The same laptop under Windows 11 with WSL 2, Ubuntu 26.04, Docker Engine 29.1.3 and the system's
 Python 3.14.4, plain `make setup` (PyTorch 2.15.0+cpu):
 
-- 2026-11-22, a clone of `f176f2c` on the Windows drive (`/mnt/c`). `make setup` ended with exit
+- 2026-11-22, a clone of `f176f2c` on the Windows drive (C:). `make setup` ended with exit
   code 0, but there was no test database: on that drive every file looks executable, so the
   entrypoint ran `sql/docker-init/01-test-database.sh` as a program, and it failed. `make test`
   gave 11 failed and 102 errors, all error 1044; with the database made by hand, 901 passed and
