@@ -1,0 +1,327 @@
+{
+  "name": "uncommitted_recall",
+  "group": "uncommitted",
+  "database": "wikilense_s0",
+  "scratch_database": "wikilense_test",
+  "created_at": "2026-11-27T01:57:12+00:00",
+  "seconds": 249.5,
+  "k": 5,
+  "efs": [
+    20,
+    100,
+    400
+  ],
+  "builds": 3,
+  "mariadb_version": "11.8.9-MariaDB-ubu2404",
+  "chunk_index": {
+    "name": "embedding",
+    "m": 16,
+    "distance": "cosine"
+  },
+  "datasets": {
+    "chunks": {
+      "label": "the 43134 chunk embeddings of wikilense_s0, queried with its 3000 claim embeddings",
+      "builds": [
+        {
+          "rows": 43134,
+          "queries": 3000,
+          "rows_left_after_rollback": 0,
+          "insert_seconds": {
+            "uncommitted": 21.835,
+            "committed": 21.483
+          },
+          "uncommitted": {
+            "20": {
+              "mean_overlap": 0.8742,
+              "min_overlap": 0.0,
+              "p50_ms": 0.347,
+              "p95_ms": 0.567
+            },
+            "100": {
+              "mean_overlap": 0.8741,
+              "min_overlap": 0.0,
+              "p50_ms": 0.35,
+              "p95_ms": 0.545
+            },
+            "400": {
+              "mean_overlap": 0.8748,
+              "min_overlap": 0.0,
+              "p50_ms": 0.461,
+              "p95_ms": 0.568
+            }
+          },
+          "committed": {
+            "20": {
+              "mean_overlap": 0.9815,
+              "min_overlap": 0.0,
+              "p50_ms": 0.375,
+              "p95_ms": 0.616
+            },
+            "100": {
+              "mean_overlap": 0.9947,
+              "min_overlap": 0.6,
+              "p50_ms": 0.804,
+              "p95_ms": 1.224
+            },
+            "400": {
+              "mean_overlap": 0.9979,
+              "min_overlap": 0.6,
+              "p50_ms": 2.06,
+              "p95_ms": 2.838
+            }
+          }
+        },
+        {
+          "rows": 43134,
+          "queries": 3000,
+          "rows_left_after_rollback": 0,
+          "insert_seconds": {
+            "uncommitted": 21.991,
+            "committed": 21.748
+          },
+          "uncommitted": {
+            "20": {
+              "mean_overlap": 0.879,
+              "min_overlap": 0.0,
+              "p50_ms": 0.354,
+              "p95_ms": 0.544
+            },
+            "100": {
+              "mean_overlap": 0.8813,
+              "min_overlap": 0.0,
+              "p50_ms": 0.367,
+              "p95_ms": 0.586
+            },
+            "400": {
+              "mean_overlap": 0.8819,
+              "min_overlap": 0.0,
+              "p50_ms": 0.449,
+              "p95_ms": 0.565
+            }
+          },
+          "committed": {
+            "20": {
+              "mean_overlap": 0.9779,
+              "min_overlap": 0.0,
+              "p50_ms": 0.324,
+              "p95_ms": 0.56
+            },
+            "100": {
+              "mean_overlap": 0.9934,
+              "min_overlap": 0.2,
+              "p50_ms": 0.74,
+              "p95_ms": 1.092
+            },
+            "400": {
+              "mean_overlap": 0.9979,
+              "min_overlap": 0.6,
+              "p50_ms": 1.793,
+              "p95_ms": 2.469
+            }
+          }
+        },
+        {
+          "rows": 43134,
+          "queries": 3000,
+          "rows_left_after_rollback": 0,
+          "insert_seconds": {
+            "uncommitted": 21.832,
+            "committed": 21.663
+          },
+          "uncommitted": {
+            "20": {
+              "mean_overlap": 0.8685,
+              "min_overlap": 0.0,
+              "p50_ms": 0.313,
+              "p95_ms": 0.543
+            },
+            "100": {
+              "mean_overlap": 0.8689,
+              "min_overlap": 0.0,
+              "p50_ms": 0.294,
+              "p95_ms": 0.474
+            },
+            "400": {
+              "mean_overlap": 0.869,
+              "min_overlap": 0.0,
+              "p50_ms": 0.439,
+              "p95_ms": 0.677
+            }
+          },
+          "committed": {
+            "20": {
+              "mean_overlap": 0.9758,
+              "min_overlap": 0.0,
+              "p50_ms": 0.38,
+              "p95_ms": 0.612
+            },
+            "100": {
+              "mean_overlap": 0.9933,
+              "min_overlap": 0.6,
+              "p50_ms": 0.711,
+              "p95_ms": 1.041
+            },
+            "400": {
+              "mean_overlap": 0.9981,
+              "min_overlap": 0.6,
+              "p50_ms": 1.806,
+              "p95_ms": 2.462
+            }
+          }
+        }
+      ]
+    },
+    "random": {
+      "label": "1000 random normal vectors (seed 1), queried with 3000 random vectors",
+      "builds": [
+        {
+          "rows": 1000,
+          "queries": 3000,
+          "rows_left_after_rollback": 0,
+          "insert_seconds": {
+            "uncommitted": 0.691,
+            "committed": 0.594
+          },
+          "uncommitted": {
+            "20": {
+              "mean_overlap": 0.6115,
+              "min_overlap": 0.0,
+              "p50_ms": 0.162,
+              "p95_ms": 0.249
+            },
+            "100": {
+              "mean_overlap": 0.6425,
+              "min_overlap": 0.0,
+              "p50_ms": 0.267,
+              "p95_ms": 0.303
+            },
+            "400": {
+              "mean_overlap": 0.6427,
+              "min_overlap": 0.0,
+              "p50_ms": 0.3,
+              "p95_ms": 0.364
+            }
+          },
+          "committed": {
+            "20": {
+              "mean_overlap": 0.8087,
+              "min_overlap": 0.0,
+              "p50_ms": 0.171,
+              "p95_ms": 0.188
+            },
+            "100": {
+              "mean_overlap": 0.9912,
+              "min_overlap": 0.6,
+              "p50_ms": 0.336,
+              "p95_ms": 0.383
+            },
+            "400": {
+              "mean_overlap": 0.9949,
+              "min_overlap": 0.6,
+              "p50_ms": 0.474,
+              "p95_ms": 0.519
+            }
+          }
+        },
+        {
+          "rows": 1000,
+          "queries": 3000,
+          "rows_left_after_rollback": 0,
+          "insert_seconds": {
+            "uncommitted": 0.662,
+            "committed": 0.595
+          },
+          "uncommitted": {
+            "20": {
+              "mean_overlap": 0.6143,
+              "min_overlap": 0.0,
+              "p50_ms": 0.166,
+              "p95_ms": 0.18
+            },
+            "100": {
+              "mean_overlap": 0.6473,
+              "min_overlap": 0.0,
+              "p50_ms": 0.215,
+              "p95_ms": 0.232
+            },
+            "400": {
+              "mean_overlap": 0.6481,
+              "min_overlap": 0.0,
+              "p50_ms": 0.301,
+              "p95_ms": 0.332
+            }
+          },
+          "committed": {
+            "20": {
+              "mean_overlap": 0.8229,
+              "min_overlap": 0.2,
+              "p50_ms": 0.17,
+              "p95_ms": 0.2
+            },
+            "100": {
+              "mean_overlap": 0.9914,
+              "min_overlap": 0.6,
+              "p50_ms": 0.264,
+              "p95_ms": 0.289
+            },
+            "400": {
+              "mean_overlap": 0.9947,
+              "min_overlap": 0.8,
+              "p50_ms": 0.447,
+              "p95_ms": 0.517
+            }
+          }
+        },
+        {
+          "rows": 1000,
+          "queries": 3000,
+          "rows_left_after_rollback": 0,
+          "insert_seconds": {
+            "uncommitted": 0.654,
+            "committed": 0.591
+          },
+          "uncommitted": {
+            "20": {
+              "mean_overlap": 0.6141,
+              "min_overlap": 0.0,
+              "p50_ms": 0.167,
+              "p95_ms": 0.198
+            },
+            "100": {
+              "mean_overlap": 0.6497,
+              "min_overlap": 0.0,
+              "p50_ms": 0.219,
+              "p95_ms": 0.233
+            },
+            "400": {
+              "mean_overlap": 0.6501,
+              "min_overlap": 0.0,
+              "p50_ms": 0.307,
+              "p95_ms": 0.341
+            }
+          },
+          "committed": {
+            "20": {
+              "mean_overlap": 0.8035,
+              "min_overlap": 0.0,
+              "p50_ms": 0.173,
+              "p95_ms": 0.257
+            },
+            "100": {
+              "mean_overlap": 0.9886,
+              "min_overlap": 0.6,
+              "p50_ms": 0.251,
+              "p95_ms": 0.262
+            },
+            "400": {
+              "mean_overlap": 0.9926,
+              "min_overlap": 0.6,
+              "p50_ms": 0.453,
+              "p95_ms": 0.548
+            }
+          }
+        }
+      ]
+    }
+  }
+}

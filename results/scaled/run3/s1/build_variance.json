@@ -1,0 +1,176 @@
+{
+  "name": "build_variance",
+  "created_at": "2026-11-27T10:54:56+00:00",
+  "k": 5,
+  "ms": [
+    16,
+    6
+  ],
+  "n_queries": 3000,
+  "n_chunks": 132359,
+  "builds": 20,
+  "batch": 500,
+  "exact_article_recall": 2943,
+  "results": [
+    {
+      "m": 16,
+      "ef_search": 20,
+      "builds": 20,
+      "article_recall": {
+        "min": 2846.0,
+        "median": 2871.0,
+        "max": 2896.0
+      },
+      "equal_to_exact": {
+        "min": 2642.0,
+        "median": 2710.0,
+        "max": 2777.0
+      },
+      "overlap_with_exact": {
+        "min": 0.9578666666666668,
+        "median": 0.9673666666666667,
+        "max": 0.9784666666666667
+      },
+      "identical_between_two_builds": {
+        "min": 2618.0,
+        "median": 2684.0,
+        "max": 2766.0
+      },
+      "build_seconds": {
+        "min": 85.66356393300157,
+        "median": 87.19780396449823,
+        "max": 99.17395939599737
+      }
+    },
+    {
+      "m": 16,
+      "ef_search": 100,
+      "builds": 20,
+      "article_recall": {
+        "min": 2917.0,
+        "median": 2929.5,
+        "max": 2935.0
+      },
+      "equal_to_exact": {
+        "min": 2858.0,
+        "median": 2890.0,
+        "max": 2921.0
+      },
+      "overlap_with_exact": {
+        "min": 0.9875333333333335,
+        "median": 0.9908333333333335,
+        "max": 0.9936666666666667
+      },
+      "identical_between_two_builds": {
+        "min": 2838.0,
+        "median": 2867.0,
+        "max": 2913.0
+      },
+      "build_seconds": {
+        "min": 85.66356393300157,
+        "median": 87.19780396449823,
+        "max": 99.17395939599737
+      }
+    },
+    {
+      "m": 6,
+      "ef_search": 20,
+      "builds": 20,
+      "article_recall": {
+        "min": 2195.0,
+        "median": 2283.0,
+        "max": 2418.0
+      },
+      "equal_to_exact": {
+        "min": 1504.0,
+        "median": 1615.0,
+        "max": 1758.0
+      },
+      "overlap_with_exact": {
+        "min": 0.7222666666666667,
+        "median": 0.7552666666666666,
+        "max": 0.7975333333333333
+      },
+      "identical_between_two_builds": {
+        "min": 1381.0,
+        "median": 1483.5,
+        "max": 1610.0
+      },
+      "build_seconds": {
+        "min": 23.107173397002043,
+        "median": 27.903605104000235,
+        "max": 30.329806366997218
+      }
+    },
+    {
+      "m": 6,
+      "ef_search": 100,
+      "builds": 20,
+      "article_recall": {
+        "min": 2698.0,
+        "median": 2729.0,
+        "max": 2770.0
+      },
+      "equal_to_exact": {
+        "min": 2026.0,
+        "median": 2130.0,
+        "max": 2244.0
+      },
+      "overlap_with_exact": {
+        "min": 0.8833333333333333,
+        "median": 0.8992333333333333,
+        "max": 0.9140666666666666
+      },
+      "identical_between_two_builds": {
+        "min": 1838.0,
+        "median": 1957.0,
+        "max": 2073.0
+      },
+      "build_seconds": {
+        "min": 23.107173397002043,
+        "median": 27.903605104000235,
+        "max": 30.329806366997218
+      }
+    }
+  ],
+  "ingest_meta": {
+    "analyze_seconds": "0.063",
+    "analyze_tables": "chunk,page,section,link,category,page_category",
+    "chunk_max_words": "240",
+    "chunk_overlap_units": "1",
+    "corpus_claims_sha256": "d29154f4cfe95ab5c2330f20ea05e2836fd2f23a9f4894b25fcc2c89e946297c",
+    "corpus_dir": "(outside the repository) scaled_data/S1",
+    "corpus_page_meta_sha256": "none",
+    "corpus_pages_sha256": "d98f74eb80ef76e79d12ba932943407bcc2d75db658b2ae150ad275e0e53ff3a",
+    "embedding_dim": "384",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_prefix": "true",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "hatnote_pattern": "^(?:(?:Main articles?|See also|Further information|For other uses|Not to be confused with)[:,]|For (?!example\\b|instance\\b)[^.]{0,80}?, see |Not to be confused with |This (?:article|page) is about |\"[^\"]{1,120}\" redirects here)",
+    "index_distance": "cosine",
+    "index_m": "16",
+    "ingested_at": "2026-11-12T02:17:26+00:00",
+    "mariadb_version": "11.8.9-MariaDB-ubu2404",
+    "n_units_hatnote": "25471",
+    "wikilense_version": "0.1.0"
+  },
+  "machine": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "architecture": "x86_64",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "cpu_count": 20,
+    "memory_gb": 14.7,
+    "embedding_device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "wikilense": "0.1.0",
+    "mariadb": "11.8.9-MariaDB-ubu2404",
+    "PyMySQL": "1.2.3",
+    "numpy": "2.5.3",
+    "torch": "2.14.0",
+    "sentence-transformers": "6.0.1"
+  },
+  "database": "wikilense_s1"
+}

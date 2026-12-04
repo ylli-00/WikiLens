@@ -1,0 +1,532 @@
+{
+  "name": "cache_size",
+  "created_at": "2026-11-27T06:55:24+00:00",
+  "k": 5,
+  "sizes_mb": [
+    256,
+    192,
+    160,
+    128,
+    64,
+    16
+  ],
+  "passes": 2,
+  "ef_search": 100,
+  "n_queries": 3000,
+  "n_chunks": 132359,
+  "configured_cache_bytes": 536870912,
+  "restored_cache_bytes": 536870912,
+  "exact_article_recall": 2943,
+  "index_m": 16,
+  "index_distance": "cosine",
+  "results": [
+    {
+      "cache": "as configured",
+      "cache_bytes": 536870912,
+      "table_reopened": false,
+      "statement": "bare",
+      "equal_to_exact": [
+        2911,
+        2911
+      ],
+      "article_recall": [
+        2933,
+        2933
+      ],
+      "overlap_with_exact": [
+        0.9929,
+        0.9929
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        3000
+      ],
+      "p50_ms": 2.183
+    },
+    {
+      "cache": "as configured",
+      "cache_bytes": 536870912,
+      "table_reopened": false,
+      "statement": "joined",
+      "equal_to_exact": [
+        3000,
+        3000
+      ],
+      "article_recall": [
+        2943,
+        2943
+      ],
+      "overlap_with_exact": [
+        1.0,
+        1.0
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        3000
+      ],
+      "p50_ms": 27.181
+    },
+    {
+      "cache": "16 MB, table not reopened",
+      "cache_bytes": 16777216,
+      "table_reopened": false,
+      "statement": "bare",
+      "equal_to_exact": [
+        2143,
+        2150
+      ],
+      "article_recall": [
+        2662,
+        2660
+      ],
+      "overlap_with_exact": [
+        0.8655,
+        0.8639
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2147
+      ],
+      "p50_ms": 16.689
+    },
+    {
+      "cache": "16 MB, table not reopened",
+      "cache_bytes": 16777216,
+      "table_reopened": false,
+      "statement": "joined",
+      "equal_to_exact": [
+        2318,
+        2280
+      ],
+      "article_recall": [
+        2682,
+        2687
+      ],
+      "overlap_with_exact": [
+        0.8799,
+        0.8803
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2072
+      ],
+      "p50_ms": 21.458
+    },
+    {
+      "cache": "256 MB",
+      "cache_bytes": 268435456,
+      "table_reopened": true,
+      "statement": "bare",
+      "equal_to_exact": [
+        2902,
+        2911
+      ],
+      "article_recall": [
+        2931,
+        2933
+      ],
+      "overlap_with_exact": [
+        0.9919,
+        0.9929
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2990
+      ],
+      "p50_ms": 2.143
+    },
+    {
+      "cache": "256 MB",
+      "cache_bytes": 268435456,
+      "table_reopened": true,
+      "statement": "joined",
+      "equal_to_exact": [
+        3000,
+        3000
+      ],
+      "article_recall": [
+        2943,
+        2943
+      ],
+      "overlap_with_exact": [
+        1.0,
+        1.0
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        3000
+      ],
+      "p50_ms": 26.676
+    },
+    {
+      "cache": "192 MB",
+      "cache_bytes": 201326592,
+      "table_reopened": true,
+      "statement": "bare",
+      "equal_to_exact": [
+        2901,
+        2910
+      ],
+      "article_recall": [
+        2931,
+        2933
+      ],
+      "overlap_with_exact": [
+        0.9919,
+        0.9929
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2990
+      ],
+      "p50_ms": 2.164
+    },
+    {
+      "cache": "192 MB",
+      "cache_bytes": 201326592,
+      "table_reopened": true,
+      "statement": "joined",
+      "equal_to_exact": [
+        2999,
+        2999
+      ],
+      "article_recall": [
+        2943,
+        2943
+      ],
+      "overlap_with_exact": [
+        0.9999,
+        0.9999
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        3000
+      ],
+      "p50_ms": 27.131
+    },
+    {
+      "cache": "160 MB",
+      "cache_bytes": 167772160,
+      "table_reopened": true,
+      "statement": "bare",
+      "equal_to_exact": [
+        2825,
+        2820
+      ],
+      "article_recall": [
+        2916,
+        2911
+      ],
+      "overlap_with_exact": [
+        0.9818,
+        0.9804
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2941
+      ],
+      "p50_ms": 24.21
+    },
+    {
+      "cache": "160 MB",
+      "cache_bytes": 167772160,
+      "table_reopened": true,
+      "statement": "joined",
+      "equal_to_exact": [
+        2709,
+        2709
+      ],
+      "article_recall": [
+        2840,
+        2840
+      ],
+      "overlap_with_exact": [
+        0.9517,
+        0.9517
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        3000
+      ],
+      "p50_ms": 333.307
+    },
+    {
+      "cache": "128 MB",
+      "cache_bytes": 134217728,
+      "table_reopened": true,
+      "statement": "bare",
+      "equal_to_exact": [
+        2725,
+        2730
+      ],
+      "article_recall": [
+        2878,
+        2879
+      ],
+      "overlap_with_exact": [
+        0.9655,
+        0.9668
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2855
+      ],
+      "p50_ms": 37.513
+    },
+    {
+      "cache": "128 MB",
+      "cache_bytes": 134217728,
+      "table_reopened": true,
+      "statement": "joined",
+      "equal_to_exact": [
+        2417,
+        2440
+      ],
+      "article_recall": [
+        2744,
+        2750
+      ],
+      "overlap_with_exact": [
+        0.9005,
+        0.9044
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2393
+      ],
+      "p50_ms": 470.709
+    },
+    {
+      "cache": "64 MB",
+      "cache_bytes": 67108864,
+      "table_reopened": true,
+      "statement": "bare",
+      "equal_to_exact": [
+        2532,
+        2532
+      ],
+      "article_recall": [
+        2805,
+        2806
+      ],
+      "overlap_with_exact": [
+        0.9297,
+        0.9299
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2988
+      ],
+      "p50_ms": 33.688
+    },
+    {
+      "cache": "64 MB",
+      "cache_bytes": 67108864,
+      "table_reopened": true,
+      "statement": "joined",
+      "equal_to_exact": [
+        2267,
+        2271
+      ],
+      "article_recall": [
+        2676,
+        2678
+      ],
+      "overlap_with_exact": [
+        0.872,
+        0.8723
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2996
+      ],
+      "p50_ms": 173.453
+    },
+    {
+      "cache": "16 MB",
+      "cache_bytes": 16777216,
+      "table_reopened": true,
+      "statement": "bare",
+      "equal_to_exact": [
+        2142,
+        2157
+      ],
+      "article_recall": [
+        2671,
+        2653
+      ],
+      "overlap_with_exact": [
+        0.866,
+        0.8647
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2110
+      ],
+      "p50_ms": 15.986
+    },
+    {
+      "cache": "16 MB",
+      "cache_bytes": 16777216,
+      "table_reopened": true,
+      "statement": "joined",
+      "equal_to_exact": [
+        2313,
+        2319
+      ],
+      "article_recall": [
+        2692,
+        2678
+      ],
+      "overlap_with_exact": [
+        0.8829,
+        0.8805
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2167
+      ],
+      "p50_ms": 21.169
+    },
+    {
+      "cache": "as configured, again",
+      "cache_bytes": 536870912,
+      "table_reopened": true,
+      "statement": "bare",
+      "equal_to_exact": [
+        2901,
+        2910
+      ],
+      "article_recall": [
+        2931,
+        2933
+      ],
+      "overlap_with_exact": [
+        0.9919,
+        0.9929
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        2990
+      ],
+      "p50_ms": 2.178
+    },
+    {
+      "cache": "as configured, again",
+      "cache_bytes": 536870912,
+      "table_reopened": true,
+      "statement": "joined",
+      "equal_to_exact": [
+        3000,
+        3000
+      ],
+      "article_recall": [
+        2943,
+        2943
+      ],
+      "overlap_with_exact": [
+        1.0,
+        1.0
+      ],
+      "short": [
+        0,
+        0
+      ],
+      "identical_between_two_passes": [
+        3000
+      ],
+      "p50_ms": 27.1
+    }
+  ],
+  "ingest_meta": {
+    "analyze_seconds": "0.063",
+    "analyze_tables": "chunk,page,section,link,category,page_category",
+    "chunk_max_words": "240",
+    "chunk_overlap_units": "1",
+    "corpus_claims_sha256": "d29154f4cfe95ab5c2330f20ea05e2836fd2f23a9f4894b25fcc2c89e946297c",
+    "corpus_dir": "(outside the repository) scaled_data/S1",
+    "corpus_page_meta_sha256": "none",
+    "corpus_pages_sha256": "d98f74eb80ef76e79d12ba932943407bcc2d75db658b2ae150ad275e0e53ff3a",
+    "embedding_dim": "384",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_prefix": "true",
+    "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "hatnote_pattern": "^(?:(?:Main articles?|See also|Further information|For other uses|Not to be confused with)[:,]|For (?!example\\b|instance\\b)[^.]{0,80}?, see |Not to be confused with |This (?:article|page) is about |\"[^\"]{1,120}\" redirects here)",
+    "index_distance": "cosine",
+    "index_m": "16",
+    "ingested_at": "2026-11-12T02:17:26+00:00",
+    "mariadb_version": "11.8.9-MariaDB-ubu2404",
+    "n_units_hatnote": "25471",
+    "wikilense_version": "0.1.0"
+  },
+  "machine": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "architecture": "x86_64",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "cpu_count": 20,
+    "memory_gb": 14.7,
+    "embedding_device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "wikilense": "0.1.0",
+    "mariadb": "11.8.9-MariaDB-ubu2404",
+    "PyMySQL": "1.2.3",
+    "numpy": "2.5.3",
+    "torch": "2.14.0",
+    "sentence-transformers": "6.0.1"
+  },
+  "database": "wikilense_s1"
+}
