@@ -377,7 +377,7 @@ def error_text(exc: Any) -> str:
 
 
 def account_limit_reason(exc: Any) -> str | None:
-    """The message when ``exc`` is the ACCOUNT's spend limit or empty credit, else None."""
+    """The message when ``exc`` is the account's spend limit or empty credit, else None."""
     body = getattr(exc, "body", None)
     error = body.get("error") if isinstance(body, dict) else None
     details = error.get("details") if isinstance(error, dict) else None

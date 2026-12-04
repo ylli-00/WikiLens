@@ -236,9 +236,8 @@ LINKS_TO_JOIN = (
 #: ``page_category`` holds one row per (page, category), so the rows are already distinct; the
 #: DISTINCT keeps the plan the same as for the link filters: the derived table is materialised
 #: and joined after the index scan. Without it MariaDB 11.8.9 merges the derived table into
-#: the outer join and still walks the vector index (results/join_order.md; an earlier comment
-#: here said it scans ``chunk``, which does not reproduce). Parameter: the category name, no
-#: "Category:" prefix.
+#: the outer join and still walks the vector index; it does not scan ``chunk``
+#: (results/join_order.md). Parameter: the category name, no "Category:" prefix.
 CATEGORY_JOIN = (
     "(SELECT DISTINCT page_category.page_id FROM page_category "
     "JOIN category ON category.category_id = page_category.category_id "

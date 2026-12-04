@@ -2,12 +2,12 @@
 
 ``chunk_units`` is pure and deterministic. Word count is ``len(text.split())``. The rules are in
 docs/DESIGN.md, "Chunking rules"; ``max_words`` was chosen with results/SUMMARY.md, and the overlap
-of one unit was kept from phase 1 without a sweep.
+of one unit was not swept.
 
 Only *chunkable* units take part (``TextUnit.chunkable``): a unit with no text after cleaning,
 or a hatnote ("Main article: X", "See also: Y", ...; ``wikitext.HATNOTE_RE``), is in no chunk:
 not in ``Chunk.element_keys``, not in ``Chunk.text`` and therefore in no ``chunk_sentence`` row.
-Both kinds stay ``sentence`` rows at ingest, so evidence ids resolve. On the phase-1 corpus
+Both kinds stay ``sentence`` rows at ingest, so evidence ids resolve. On the demo corpus
 (100 pages, 33,637 units, 372 empty and 1,316 hatnotes) the hatnote rule takes the chunk count
 from 8,868 to 8,658 at 120 words and from 4,751 to 4,598 at 240 words; skipping the empty
 units on their own changes no chunk count, they only ever added zero words.

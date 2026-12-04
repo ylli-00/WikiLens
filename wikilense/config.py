@@ -17,7 +17,7 @@ from dotenv import dotenv_values
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ENV_FILE = REPO_ROOT / ".env"
 
-DEFAULT_EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"  # chosen in phase 1, see docs/DESIGN.md
+DEFAULT_EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"  # the reasons are in docs/DESIGN.md
 #: The Hugging Face commit of DEFAULT_EMBEDDING_MODEL that results/ were measured with; the
 #: default model is always loaded at this revision (embedding.Embedder), not at the Hub's main.
 DEFAULT_EMBEDDING_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"

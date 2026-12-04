@@ -16,8 +16,8 @@ Four charts, written to docs/img/ (standard library only, no plotting package):
 
 A chart whose JSON file is missing is skipped with a message. Every chart carries a title,
 a ``<title>``/``<desc>`` for screen readers and a legend for two series; the README puts the
-same numbers in a table next to it. Colours are the first two slots of the dataviz reference
-palette (blue, orange), with their dark-mode steps under ``prefers-color-scheme: dark``.
+same numbers in a table next to it. The two colours are a blue and an orange, each with a
+dark-mode step under ``prefers-color-scheme: dark``.
 
 Usage (from the project root): python3 scripts/make_charts.py [--results results] [--out docs/img]
 """

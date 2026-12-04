@@ -736,8 +736,8 @@ def test_the_four_filters_in_one_statement(meta_corpus) -> None:
     assert plan[0]["type"] == "index", plan
     assert any(row["table"] == "<derived2>" for row in plan), plan  # materialised, not merged
     # The same statement without DISTINCT in the derived table: MariaDB merges it into the
-    # join (no <derived> row) and still reads chunk through the vector index. An earlier note
-    # said the merged plan scans chunk; that does not happen on 11.8.9 (results/join_order.md).
+    # join (no <derived> row) and still reads chunk through the vector index; on 11.8.9 the merged
+    # plan does not scan chunk (results/join_order.md).
     sql, params = search_statement(QUERY, k=3, filters=Filters(category="Places"))
     assert sql.count("SELECT DISTINCT page_category.page_id") == 1
     merged = dbmod.explain(

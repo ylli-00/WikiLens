@@ -1602,7 +1602,7 @@ def api_search(
     text = q.strip()
     if not text:
         raise HTTPException(status_code=400, detail="q must not be blank")
-    # Without the parameter the app's database is used as before (None: settings.db_name).
+    # Without the parameter the app's own database is used (None: settings.db_name).
     target: str | None = state.database if database is None else choose_database(state, database)
     offered: picker.OfferedClaim | None = None
     if claim_id is not None:

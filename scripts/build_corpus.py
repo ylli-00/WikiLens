@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select the phase-1 corpus from FEVEROUS shards and claim files -> data/corpus/.
+"""Select the 100-page demo corpus from FEVEROUS shards and claim files -> data/corpus/.
 
 Rule (docs/DESIGN.md, "Corpus selection"; implemented in wikilense.corpus.select_corpus):
 1. A claim is in-shard when every page cited in every `content` id of every evidence set is a

@@ -7,7 +7,7 @@ and per list item. Tables and captions are counted in the page statistics only.
 Hatnotes. Wikipedia's navigation lines ("Main article: X", "See also: Y", "For other uses, see
 Z", ...) survive the FEVEROUS extraction as ordinary sentences, usually the first one of a
 section. They carry no facts about the page, but a chunk that starts with one embeds much like
-the page it points to, and with 8,868 chunks of the phase-1 corpus 788 (8.9%) started with
+the page it points to, and with 8,868 chunks of the demo corpus 788 (8.9%) started with
 "Main article". ``HATNOTE_RE`` recognises them (``is_hatnote``); the parser marks the unit
 (``TextUnit.is_hatnote``) and counts it in ``page_stats`` (``n_hatnotes``). A hatnote unit
 stays a text unit, so it keeps its ordinal and becomes a ``sentence`` row at ingest (FEVEROUS
