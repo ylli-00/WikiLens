@@ -58,7 +58,8 @@ The claims are committed as `data/scaled/claims_3000.jsonl`. S0 is their gold pa
   when every set cites two or more pages (two or more, not exactly two, so that enough NOT ENOUGH
   INFO claims qualify). Claims that fit neither kind are left out.
 - **Text only**: an evidence set of sentences and list items only, as tables are not indexed.
-  43,957 of the 79,181 train and dev claims have no such set, more than half of FEVEROUS.
+  43,957 of the 79,181 train and dev claims have no such set, more than half of FEVEROUS
+  ([the count](../results/scaled/data/text_only_count.json), by `scripts/scaled_text_only.py`).
 - **Can be found**: every element of one text-only set lies in a chunk as the ingest makes it
   (240 words, overlap 1). Claims that fail are left out before sampling, so others take their place.
 - **Seeded sample**: `random.Random(20261111)`; per label, 700 single claims, then 300 needs2.

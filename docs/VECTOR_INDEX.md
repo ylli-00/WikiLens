@@ -482,10 +482,11 @@ All 3,000 claims got 5 rows at every size; the size changed which rows.
   2,910 or 2,911. We did not look into why.
 
 On the demo corpus the same holds at a smaller scale: with 8 MB or less for its 13.0 MB graph the
-hit lists were exact for only 57 to 67 of 75 claims, bare or joined (`results/cache_size.md`). So
-size `mhnsw_max_cache_size` with room above the graph's file: 512 MB holds S1's graph three times
-over. [MDEV-41649](https://jira.mariadb.org/browse/MDEV-41649) asks MariaDB for a larger default, for speed; the loss of recall
-below the graph's size is not in it.
+hit lists were exact for only 57 to 67 of 75 claims, bare or joined, in both runs
+(`results/cache_size.md`, `results/cache_size_run1.md`). So size `mhnsw_max_cache_size` with room
+above the graph's file: 512 MB holds S1's graph three times over.
+[MDEV-41649](https://jira.mariadb.org/browse/MDEV-41649) asks MariaDB for a larger default, for
+speed; the loss of recall below the graph's size is not in it.
 
 ## Isolation levels, and a reader that leaves the index stale
 

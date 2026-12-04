@@ -143,6 +143,7 @@ median time, *p95* the slow tail. The demo corpus's numbers are in
 | `scaled_sentence_score.py` | The FEVEROUS-style evidence score: of the units in the top 10 chunks, the 5 sentences and 25 list items closest to the claim, and whether a whole gold set is among them. | a scaled database |
 | `scaled_page_coverage.py` | Page coverage as FEVEROUS reports it: the share of a claim's gold pages among the first 1, 2, 3, 5 and 10 distinct pages of its top 50 chunks. | a scaled database |
 | `scaled_breakdown.py` | Recall split by label, page count and challenge tag, and reweighted to FEVEROUS's mix of those groups. | result files, no database |
+| `scaled_text_only.py` | How many FEVEROUS train and dev claims have no evidence set of text alone (the count in [DATA.md](DATA.md)). | `data/feverous/` → `results/scaled/data/text_only_count.json` (`--out`) |
 | `scaled_summary.py` | Every table of the scaled run in one file, one column per run. | `results/scaled/` → `results/scaled/SUMMARY.md` |
 
 ### `tests/`
