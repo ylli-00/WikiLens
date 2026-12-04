@@ -669,5 +669,6 @@ pages were picked, [docs/EVALUATION.md](EVALUATION.md) has every table, and
   target shares of 50%, 5%, 0.5% and 0.05% of the chunk table (`scripts/scaled_filters.py`). The
   join-order measurement runs on a fixed random sample of 200 claims, because by the 20-claim pilot
   (`results/scaled/pilot/`) all 3,000 would take about 100 hours per run. Each claim gets one timed
-  pass, since 3,000 claims already give 3,000 timings per median. Each measurement ran once so
-  far; a rerun goes into `results/scaled/run2/`.
+  pass, since 3,000 claims already give 3,000 timings per median. Each measurement ran three
+  times, on three nights with the same code (`results/scaled/run1/` to `run3/`); the docs quote
+  run 1, and `results/scaled/SUMMARY.md` has all three.

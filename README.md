@@ -292,17 +292,16 @@ macOS 13, Intel Macs and Windows, and the commands behind each cell.
 
 ## Method
 
-Each of the 3,000 claims is embedded once and searched once per `k` (1, 3, 5, 10, 20) with
-`LIMIT k`; the results table above defines the two recalls. Latency is the SQL round trip of one search,
-warm, 5 timed passes per claim after one untimed pass (15,000 samples per `k`), reported as p50 and
-p95; the query embedding is timed separately. Each database was measured twice: recall was identical
-and the latencies differ by at most 1.3%. The scaled run was measured with the laptop's CPU capped
-at 50% and the GPU at 2,100 MHz, one job at a time, so its times are comparable with each other but
-not with the 100-page ones. Machine: i9-13900H, RTX 4060 Laptop GPU, MariaDB 11.8.9 in Docker,
-Python 3.12, PyMySQL 1.2.3, sentence-transformers 6.0.1. The database measurements
-([docs/VECTOR_INDEX.md](docs/VECTOR_INDEX.md)) time each claim once after one untimed run, the index
-cache in two passes per size, and the join order on a fixed sample of 200 claims, because by a
-[20-claim pilot](results/scaled/pilot/) all 3,000 would take about 100 hours.
+Each of the 3,000 claims is embedded once and searched once per `k` (1, 3, 5, 10, 20) with `LIMIT k`; the
+results table above defines the two recalls. Latency is the SQL round trip of one search, warm, 5 timed passes
+per claim after one untimed pass (15,000 samples per `k`), reported as p50 and p95; the query embedding is timed
+separately. Each database was measured twice: recall was identical and the latencies differ by at most 1.3%. The
+scaled run was measured with the laptop's CPU capped at 50% and the GPU at 2,100 MHz, one job at a time, so its
+times are comparable with each other but not with the 100-page ones. Machine: i9-13900H, RTX 4060 Laptop GPU,
+MariaDB 11.8.9 in Docker, Python 3.12, PyMySQL 1.2.3, sentence-transformers 6.0.1. The database measurements
+([docs/VECTOR_INDEX.md](docs/VECTOR_INDEX.md)) time each claim once after one untimed run, the index cache in
+two passes per size, and the join order on a fixed sample of 200 claims, because by a [20-claim
+pilot](results/scaled/pilot/) all 3,000 would take about 100 hours.
 
 The settings were chosen on the 75-claim development set over the 100-page corpus and kept for the scaled run:
 
@@ -325,8 +324,9 @@ The settings were chosen on the 75-claim development set over the 100-page corpu
 - The corpora stop at 132,359 chunks, on one server, with one client. FEVEROUS's own retriever searches 5.4 million pages
   ([the paper](https://arxiv.org/abs/2106.05707)), so our scores cannot be compared with the paper's, and the embedding model was
   fine-tuned on FEVER over Wikipedia, so recall on other text is probably lower ([the caveat](docs/EVALUATION.md#the-embedding-models-training-data)).
-- The database measurements have one run, unlike the recall and latency above, and the join order
-  covers 200 of the 3,000 claims; a rerun adds a column to [SUMMARY.md](results/scaled/SUMMARY.md).
+- The database measurements ran three times, on three nights with the same code, and the text quotes run 1.
+  Runs 2 and 3 chose the same plans and support the same conclusions, with most medians a few percent lower
+  ([SUMMARY.md](results/scaled/SUMMARY.md) has all three). The join order covers 200 of the 3,000 claims.
 - No free text is generated: the project measures retrieval, and the LLM fact-checker
   ([above](#extension-an-llm-fact-checker)) returns a verdict with one sentence of justification and is scored on the verdict only.
 

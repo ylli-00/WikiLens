@@ -365,7 +365,7 @@ WIKILENSE_DB_NAME=wikilense_s1 .venv/bin/wikilense eval --ef-search 100 --out $R
 - `compare_separate_index.py` adds rows for hnswlib when it is importable. hnswlib is in no
   requirements file; to include it, install it into a folder of its own
   (`pip install --target <folder> hnswlib`) and put that folder on `PYTHONPATH` for this one command.
-- A rerun writes into `run2/` (and so on) instead of `run1/`; `scripts/scaled_summary.py` then
-  shows each run in its own column.
+- A rerun writes into the next free `run<n>/` (`run4/` after the three runs here) instead of
+  `run1/`; `scripts/scaled_summary.py` then shows each run in its own column.
 - The scaled times were measured with the CPU capped at 50% and the GPU at 2,100 MHz. On another
   machine, or without the caps, the times differ; the recall does not depend on them.

@@ -19,9 +19,13 @@ recall@5 counts the claims with one among the top 5 chunks. The join-order measu
 filters, two forms each, plus a scan of every passing chunk per claim. A pilot on 20 claims
 took 2,426 s ([results/scaled/pilot/](../results/scaled/pilot/)), which puts all 3,000 claims at
 about 100 hours, so that measurement uses a fixed random sample of 200 claims
-(`random.Random(20261119)`, the same claims on S0 and S1). Each measurement here ran once; a rerun
-goes into `results/scaled/run2/` and becomes a second column of
-[SUMMARY.md](../results/scaled/SUMMARY.md).
+(`random.Random(20261119)`, the same claims on S0 and S1). The measurements in
+`results/scaled/run1/` ran three times, on three nights with the same code (`run1/` to `run3/`;
+`hard_cap` once). The tables give run 1 and [SUMMARY.md](../results/scaled/SUMMARY.md) all three.
+Runs 2 and 3 chose the same plans. Their medians are within 10% of run 1's, most a few percent
+lower, except the cache's first bare search (13% and 15% lower) and the sub-millisecond searches
+of the uncommitted-rows test, which builds new graphs each run. Where a count moved, the section
+says so.
 
 ## The statements
 
@@ -113,8 +117,8 @@ wrong-dimension vector.
   (`IGNORE INDEX (embedding)`) returns NumPy's exact top 10 in order. The test requires the HNSW
   index to find at least 95% of them on average.
 - **Query cost falls into two regimes: a join in the statement makes the server rank exactly, at
-  about 11 times the cost of the bare HNSW search on S0 and 15 times on S1.** Medians of one run
-  ([results/scaled/timing/](../results/scaled/timing/)):
+  about 11 times the cost of the bare HNSW search on S0 and 15 times on S1.** Medians of run 1; run
+  2 is within 1.5% ([results/scaled/timing/](../results/scaled/timing/)):
 
   | Statement | S0 p50 | S1 p50 |
   |---|---|---|
@@ -173,7 +177,8 @@ wrong-dimension vector.
   vectors inside one transaction and searches it with the 3,000 claims before and after `COMMIT`,
   in three fresh builds
   ([results/scaled/run1/s0/uncommitted_recall.md](../results/scaled/run1/s0/uncommitted_recall.md)).
-  Each cell is the share of NumPy's exact top 5 found, the mean over the builds:
+  Each cell is the share of NumPy's exact top 5 found, the mean over the builds of run 1; over the
+  three runs the S0 build means are 0.869 to 0.890 before `COMMIT` and 0.973 to 0.999 after:
 
   | `mhnsw_ef_search` | S0, before `COMMIT` | S0, after | 1,000 random vectors, before | after |
   |---|---|---|---|---|
@@ -255,6 +260,9 @@ What it means:
 - **With a join, exact or nearly so**: 3,000 of 3,000 claims without the predicate and 2,995 and
   2,984 with it, at both `ef_search` values; on the demo corpus 75 of 75 in every shape
   (`results/statement_forms.md`). We did not look into the 5 and 16 lists that differ here.
+- **Runs 2 and 3 agree.** No answer came back short, the lists equal the exact ones for up to 28
+  claims fewer (2,181 instead of 2,209), 2,982 to 3,000 with the join, and the medians are 3 to 9%
+  lower.
 
 ## The join order we fix, and the plan the optimizer would pick
 
@@ -285,6 +293,8 @@ What it means:
   chunks pass the category filter, where the free plan takes 0.99 ms. On the demo corpus (4,598
   chunks, k = 10) the worst medians were 4.76 ms fixed and 10.24 ms free
   (`results/join_order.md`), so there the fixed order cost little.
+- **Runs 2 and 3 chose the same plan for every filter and form**, with medians within 10% of run
+  1's; on S1 the free form at half the chunks took 1,516 to 1,618 ms.
 - **Counting the passing chunks first would help at the selective end, but it is not built.**
   Such a statement would leave the order free when few pass; the count and the threshold would
   need their own measurement.
@@ -347,20 +357,21 @@ On S0 ([results/scaled/run1/s0/join_order.md](../results/scaled/run1/s0/join_ord
 
 - **With the order fixed, the search gets slower the fewer chunks pass**: from 26.77 ms with no
   filter to 1,387.73 ms when 66 pass (S1), as it reads more `chunk` rows from the vector index to
-  find 5 that pass (up to 19,656). It walks the index under 15 of the 18 filters on S1 (14 of 17
-  on S0); under the three most selective length and date filters the plan reads all 132,359 chunks
-  and sorts them instead (`chunk` has type `ALL`), in 335 to 360 ms. No list came back short, in
-  either form, on either database.
+  find 5 that pass (up to 19,656). It walks the index under 15 of the 18 filters on S1 (14 of 17 on
+  S0); under the three most selective length and date filters the plan reads all 132,359 chunks and
+  sorts them instead (`chunk` has type `ALL`), in 335 to 360 ms (309 to 350 ms in runs 2 and 3). No
+  list came back short, in either form, on either database.
 - **Left free, the optimizer drops the vector index under 17 of the 18 filters** (16 of 17 on S0):
   it starts from `page` or the derived table of the link or category filter, reads `chunk` by
   `uq_chunk_page_ordinal`, exactly the chunks that pass, and sorts them.
-- **The fixed order is not always exact under a filter.** As written, it holds the scan's chunks
-  for 175 to 200 of 200 claims on S1, fewest under the 0.5% category filter, and for 192 to 200 on
-  S0. Under the four filters on all 3,000 claims it is the exact top 5 for 2,962 ("The joined
-  statement against a brute-force ranking" below). We did not look into which rows the walk misses.
-- **Rows can come back slightly out of distance order; `wikilense` sorts them again by the
-  reported distance and the chunk id, so its output is in distance order.** As written, up to 7
-  lists per filter have rows that are not in ascending order of the distance the statement itself
+- **The fixed order is not always exact under a filter.** As written, it holds the scan's chunks for
+  175 to 200 of 200 claims on S1, fewest under the 0.5% category filter (173 in runs 2 and 3), and
+  for 192 to 200 on S0. Under the four filters on all 3,000 claims it is the exact top 5 for 2,962
+  ("The joined statement against a brute-force ranking" below). We did not look into which rows the
+  walk misses.
+- **Rows can come back slightly out of distance order; `wikilense` sorts them again by the reported
+  distance and the chunk id, so its output is in distance order.** As written, up to 7 lists per
+  filter (8 in run 2) have rows that are not in ascending order of the distance the statement itself
   reports. Where such a list and the scan's name different chunks at a position:
   - under 4 of the 7 filters where it happens on S1 and 2 of the 3 on S0, the two reported
     distances differ by at most 4.5e-06. That fits the index ranking by its 16-bit copies of the
@@ -396,7 +407,11 @@ inserts and the commit:
 | 6 | 100 | 2,709 to 2,786 | 2,041 to 2,281 | 1,837 to 2,112 | 24.5 to 29.4 |
 | 6 | 20 | 2,218 to 2,433 | 1,553 to 1,794 | 1,404 to 1,676 | 24.5 to 29.4 |
 
-NumPy's exact ranking of the same vectors finds a gold page for 2,943 claims.
+NumPy's exact ranking of the same vectors finds a gold page for 2,943 claims. Runs 2 and 3 built
+each `M` twenty times again. Over all sixty builds per `M`, `M=16` at `ef_search` 100 finds a gold
+page for 2,917 to 2,937 claims, two builds of one run agree on 2,834 to 2,913 lists, and the server
+defaults find one for 2,180 to 2,433 claims. A build took 79.2 to 107.7 s at `M=16` and 22.8 to
+30.3 s at `M=6`.
 
 - **At the chosen settings (`M=16`, `ef_search` 100) recall moves little with the build, the hit
   lists more** (the table's first row), and no build reached the exact ranking's 2,943. The graph
@@ -443,25 +458,28 @@ so nothing else ran on the server meanwhile. The times are of the whole `search(
 
 All 3,000 claims got 5 rows at every size; the size changed which rows.
 
-- **The cache has to be larger than the graph's file, by a margin.** At 192 MB and more, every
-  count equals the one at 512 MB. At 160 MB, 2.6% above the 156.0 MB file, the joined statement is
-  exact for 2,734 and 2,725 claims instead of 3,000, finds a gold page for 2,840 instead of 2,943,
-  and takes 351.45 ms instead of 27.53. We did not measure how much memory the cache needs per byte
-  of the file.
+- **The cache has to be larger than the graph's file, by a margin.** At 192 MB and more, every count
+  equals the one at 512 MB (within one claim in runs 2 and 3). At 160 MB, 2.6% above the 156.0 MB
+  file, the joined statement is exact for 2,734 and 2,725 claims instead of 3,000, finds a gold page
+  for 2,840 instead of 2,943, and takes 351.45 ms instead of 27.53. We did not measure how much
+  memory the cache needs per byte of the file.
 - **Below that, the search is less exact, slower and not repeatable.** From 160 down to 64 MB the
   bare statement takes 25.21 to 39.40 ms and the joined one 166.27 to 493.34 ms. The two passes
   give the same hit list for as few as 2,291 of 3,000 claims (joined, 64 MB;
-  "Two passes agree" in the results file).
+  "Two passes agree" in the results file), and for 2,365 and 2,393 in runs 2 and 3 (joined, 128 MB).
 - **At the 16 MB default the search is fast again but the least exact.** The bare statement finds
   a gold page for 2,658 of 3,000 claims (0.886) instead of 2,933 (0.978), at 16.54 ms. We did not
   look into why it is faster here than at 64 to 160 MB.
 - **A new size applies at once.** The 16 MB row measured right after `SET GLOBAL`, without
-  reopening the table, gives the same counts as the one measured after `FLUSH TABLES chunk`, to
-  within 12 claims.
+  reopening the table, gives the same counts as the one measured after `FLUSH TABLES chunk`, pass
+  by pass, to within 12 claims in run 1 and 11 in run 2. In run 3 the joined statement's second
+  pass differs by 39 (2,280 against 2,319).
 - **Right after the table is reopened, the bare search moves a little.** With a cache that holds
   the graph, the bare statement is exact for 2,902 claims in the first pass and 2,911 in the second,
   against 2,917 in both passes on the running server before, and 10 claims change their hit list
-  between the two passes. The joined statement stays exact for all 3,000. We did not look into why.
+  between the two passes. The joined statement stays exact for all 3,000. In runs 2 and 3 the
+  running server already gave 2,911 in both passes, and the reopened table 2,901 or 2,902, then
+  2,910 or 2,911. We did not look into why.
 
 On the demo corpus the same holds at a smaller scale: with 8 MB or less for its 13.0 MB graph the
 hit lists were exact for only 57 to 67 of 75 claims, bare or joined (`results/cache_size.md`). So
@@ -589,10 +607,11 @@ claims, k = 5, the methods taking turns query by query, one timed pass):
   order as NumPy for 3,000 of 3,000 claims, on S1 as on S0
   ([results/scaled/run1/s0/separate_index.md](../results/scaled/run1/s0/separate_index.md)).
 - **Under a filter it is nearly exact.** These are the lists of `search()`. They equal the exact
-  ranking of the chunks that pass for 2,996 of 3,000 claims under the History heading and for
-  2,962 under the four metadata filters, where the mean overlap with the exact top 5 is 0.998. On
-  S0 they are 2,998 and 2,993 (1,588 and 824 chunks pass). On the demo corpus they were exact for
-  75 of 75 claims under both (`results/separate_index.md`). We did not look into the 38 lists.
+  ranking of the chunks that pass for 2,996 of 3,000 claims under the History heading and for 2,962
+  under the four metadata filters, where the mean overlap with the exact top 5 is 0.998. On S0 they
+  are 2,998 and 2,993 (1,588 and 824 chunks pass). On the demo corpus they were exact for 75 of 75
+  claims under both (`results/separate_index.md`). We did not look into the 38 lists (39 and 41 in
+  runs 2 and 3).
 - **A copy costs memory, and it is stale after the next write.** The 132,359 vectors are 193.9 MB
   of float32; reading them out of MariaDB with the columns the filters need took 2.42 s, and the
   client process grew by 669.3 MB, about 3.5 times the vectors. The hnswlib graph is 212.6 MB saved
