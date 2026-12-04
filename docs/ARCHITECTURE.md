@@ -145,6 +145,12 @@ median time, *p95* the slow tail. The demo corpus's numbers are in
 | `scaled_breakdown.py` | Recall split by label, page count and challenge tag, and reweighted to FEVEROUS's mix of those groups. | result files, no database |
 | `scaled_text_only.py` | How many FEVEROUS train and dev claims have no evidence set of text alone (the count in [DATA.md](DATA.md)). | `data/feverous/` → `results/scaled/data/text_only_count.json` (`--out`) |
 | `scaled_summary.py` | Every table of the scaled run in one file, one column per run. | `results/scaled/` → `results/scaled/SUMMARY.md` |
+| `llm_make_probe_claims.py` | The LLM experiment's probe claims: 3 claims per label from the 75-claim corpus, with a fixed seed. | → `--out` and `<out>.meta.json`, no database |
+| `llm_run.py` | Runs the LLM fact-checker on a claims file through the Claude subscription (`claude -p`); `--dry-run` plans without any call. The run folder and its resume rules are in `wikilense/llm/runner.py`. | claims file → a run folder outside the repository |
+| `llm_report.py` | The measured summary of one run folder, in Markdown. | a run folder → stdout |
+| `llm_results.py` | `table` turns the run folders into the committed per-claim files; `stats` computes every number of the LLM report from committed files ([LLM_EXTENSION.md](LLM_EXTENSION.md)). | run folders → `results/llm/` |
+| `llm_web_audit.py` | The hosts the web condition opened, and the rows that touched the FEVEROUS answer key (flagged, not removed). | a run folder → its `WEB_AUDIT.md` and `web_audit.json` |
+| `llm_web_analysis.py` | The web condition against the three earlier conditions on the same claims: accuracy, confusion matrices, F1, paired McNemar tests. | run folders, claims file → `WEB_ANALYSIS.md`, `web_analysis.json` |
 
 ### `tests/`
 
