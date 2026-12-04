@@ -35,7 +35,7 @@ of the graph tablespace and the chunk word statistics (``parameters`` in the JSO
 go through ``run_eval``: each writes one JSON file of its own shape, with the settings it used
 (k, ``mhnsw_ef_search``, repeats, the configuration, the server version).
 
-Configurations: ``OLD`` = 120-word chunks, overlap 1, M=6, prefix on (phases 1 and 2);
+Configurations: ``OLD`` = 120-word chunks, overlap 1, M=6, prefix on (the starting configuration);
 ``FINAL`` = 240 words, overlap 1, M=16, prefix on (the defaults of ``wikilense.config`` and
 ``sql/schema.sql``). ks 1, 3, 5, 10, 20 (plus the equal-text ks of the chunk-size group) and
 5 repeats.
@@ -284,7 +284,7 @@ class Configuration:
         return diffs
 
 
-#: The phase-1/2 configuration, on which the stability, ef_search and index_m groups run.
+#: The starting configuration, on which the stability, ef_search and index_m groups run.
 OLD = Configuration(chunk_max_words=120, chunk_overlap_units=1, index_m=6, use_prefix=True)
 #: The chosen defaults (wikilense.config, sql/schema.sql): the filters, final and restore groups.
 FINAL = Configuration(
@@ -2174,8 +2174,9 @@ def summary_markdown(out_dir: Path) -> str:
         "writes the 16 MB default of `mhnsw_max_cache_size`. `ef` is `mhnsw_ef_search`, set per session "
         "by the application; the vector index is the HNSW index of `sql/schema.sql` with cosine "
         "distance, its M as stated per section. Two ingest configurations are used: OLD = "
-        f"{OLD.label} (phases 1 and 2) and FINAL = {FINAL.label} (the chosen defaults); hatnote "
-        "units (\"Main article: ...\") are in no chunk in either. \"Identical to exact\" counts "
+        f"{OLD.label} (the starting configuration) and FINAL = {FINAL.label} (the chosen "
+        "defaults); hatnote units (\"Main article: ...\") are in no chunk in either. "
+        "\"Identical to exact\" counts "
         "the claims whose 20 hit chunk ids equal, in order, those of the exact ranking (the "
         "inline statement without filters, which does not depend on the HNSW graph)."
     )
