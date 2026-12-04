@@ -343,8 +343,8 @@ claims, [results/](results/) every experiment as JSON and Markdown, and [docs/](
 
 ## Team
 
-Ylli Rada, Constructor University, Databases and Web Services course. Code, experiments and
-documentation were produced with Claude Code (Anthropic), directed by the author. The code is under
-the MIT licence ([LICENSE](LICENSE)). The Wikipedia text and FEVEROUS material in `data/corpus/`, `data/scaled/` and the per-claim
-files of `results/` keep their own licence, CC BY-SA 3.0
-([data/corpus/NOTICE.md](data/corpus/NOTICE.md)); FEVEROUS is Aly et al., 2021 (https://arxiv.org/abs/2106.05707).
+Ylli Rada, Constructor University, Databases and Web Services course. Code, experiments and documentation were produced with Claude Code (Anthropic),
+directed by the author, who also found the search that runs away on 11.8.9 ([above](#how-mariadb-uses-the-vector-index)) and reported it as
+[MDEV-42358](https://jira.mariadb.org/browse/MDEV-42358); MariaDB accepted it as a Critical bug, with fixes planned for 11.8 and 12.3. The code is under
+the MIT licence ([LICENSE](LICENSE)). The Wikipedia text and FEVEROUS material in `data/corpus/`, `data/scaled/` and the per-claim files of `results/`
+keep their own licence, CC BY-SA 3.0 ([data/corpus/NOTICE.md](data/corpus/NOTICE.md)); FEVEROUS is Aly et al., 2021 (https://arxiv.org/abs/2106.05707).

@@ -657,8 +657,9 @@ What it means:
   documentation describes.
 
 **Status.** It is MariaDB issue [MDEV-42358](https://jira.mariadb.org/browse/MDEV-42358),
-reported on 2026-11-21 with the reproduction in SQL only. A Percona-Lab benchmark met the same
-symptom on 11.8.8
+reported by this project's author on 2026-11-21 with the reproduction in SQL only. MariaDB marked
+it Critical, with fixes planned for 11.8 and 12.3. A Percona-Lab benchmark met the same symptom on
+11.8.8
 ([pull request](https://github.com/Percona-Lab/vector-bench/pull/14)). 11.8.10 and 12.3.4 were
 released on 2026-11-16 and are not tested here. Its nearest
 relatives are [MDEV-40916](https://jira.mariadb.org/browse/MDEV-40916) (in review for 13.2: the
