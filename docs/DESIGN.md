@@ -670,5 +670,5 @@ pages were picked, [docs/EVALUATION.md](EVALUATION.md) has every table, and
   join-order measurement runs on a fixed random sample of 200 claims, because by the 20-claim pilot
   (`results/scaled/pilot/`) all 3,000 would take about 100 hours per run. Each claim gets one timed
   pass, since 3,000 claims already give 3,000 timings per median. Each measurement ran three
-  times, on three nights with the same code (`results/scaled/run1/` to `run3/`); the docs quote
-  run 1, and `results/scaled/SUMMARY.md` has all three.
+  times, on three nights with the same code (`results/scaled/run1/` to `run3/`), except
+  `hard_cap`, which ran once; the docs quote run 1, and `results/scaled/SUMMARY.md` has all three.

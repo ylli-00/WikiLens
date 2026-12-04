@@ -324,7 +324,7 @@ The settings were chosen on the 75-claim development set over the 100-page corpu
 - The corpora stop at 132,359 chunks, on one server, with one client. FEVEROUS's own retriever searches 5.4 million pages
   ([the paper](https://arxiv.org/abs/2106.05707)), so our scores cannot be compared with the paper's, and the embedding model was
   fine-tuned on FEVER over Wikipedia, so recall on other text is probably lower ([the caveat](docs/EVALUATION.md#the-embedding-models-training-data)).
-- The database measurements ran three times, on three nights with the same code, and the text quotes run 1.
+- The database measurements ran three times (`hard_cap` once), on three nights with the same code, and the text quotes run 1.
   Runs 2 and 3 chose the same plans and support the same conclusions, with most medians a few percent lower
   ([SUMMARY.md](results/scaled/SUMMARY.md) has all three). The join order covers 200 of the 3,000 claims.
 - No free text is generated: the project measures retrieval, and the LLM fact-checker
